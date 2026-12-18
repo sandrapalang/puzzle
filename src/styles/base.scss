@@ -16,6 +16,11 @@ body {
 	min-height: 100vh;
 }
 
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
+}
+
 button {
 	font: inherit;
 }

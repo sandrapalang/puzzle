@@ -480,18 +480,15 @@
 
 		border-radius: var(--socket-radius);
 		display: flex;
+		justify-content: flex-start;
 		overflow: hidden;
 		padding: 2px;
 		width: 100%;
 		z-index: 1;
+	}
 
-		&--on {
-			justify-content: flex-end;
-		}
-
-		&--off {
-			justify-content: flex-start;
-		}
+	&__track--on &__thumb {
+		transform: translateX(38px);
 	}
 
 	&__thumb {
@@ -505,6 +502,7 @@
 		justify-content: center;
 		overflow: hidden;
 		padding: 8px;
+		transition: transform 250ms cubic-bezier(0.36, 0, 0.26, 1);
 		width: 38px;
 		z-index: 1;
 	}
@@ -574,6 +572,10 @@
 			width: 44px;
 		}
 
+		&__track--on &__thumb {
+			transform: translateX(48px);
+		}
+
 		&__ridge {
 			height: 16px;
 
@@ -581,5 +583,11 @@
 				display: block;
 			}
 		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.power-switch__thumb {
+		transition-duration: 0s;
 	}
 }

@@ -16,7 +16,7 @@ import {
 	swapWithEmpty,
 	toIndex,
 	toMatrix,
-} from '../utils/config'
+} from '../utils/puzzle'
 
 type GameStatus = 'playing' | 'won'
 

@@ -413,8 +413,19 @@
 
 	&:active &__base,
 	&--pressed &__base {
+		--textured-raised-hover-overlay: linear-gradient(
+			90deg,
+			var(--keyboard-shadow-subtle),
+			var(--keyboard-shadow-subtle)
+		);
+
 		border-radius: 5.5px;
 		padding-bottom: 5px;
+	}
+
+	&:active &__base::after,
+	&--pressed &__base::after {
+		opacity: var(--plastic-texture-opacity-raised-rectangular-hover);
 	}
 
 	&:active &__surface::before,

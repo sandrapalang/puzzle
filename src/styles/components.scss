@@ -406,20 +406,24 @@
 		}
 	}
 
-	&:active &__socket {
+	&:active &__socket,
+	&--pressed &__socket {
 		padding: 2px;
 	}
 
-	&:active &__base {
+	&:active &__base,
+	&--pressed &__base {
 		border-radius: 5.5px;
 		padding-bottom: 5px;
 	}
 
-	&:active &__surface::before {
+	&:active &__surface::before,
+	&--pressed &__surface::before {
 		@include surface-hover-tint;
 	}
 
-	&:active &__label {
+	&:active &__label,
+	&--pressed &__label {
 		--printed-legend-fill: var(--printed-legends-hover);
 	}
 }

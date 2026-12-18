@@ -1,56 +1,585 @@
-.board {
-	&-frame {
-		background-color: var(--color-accent-whitesmoke);
-		border-radius: 32px;
-		margin: 0 auto;
-		max-width: 640px;
-		padding: 18px;
-		width: 100%;
-	}
+@use './plastic' as *;
 
-	&-surface {
-		background-color: var(--color-bg-tertiary-alpha);
-		border-radius: 18px;
-		height: 100%;
-		padding: 8px;
-		width: 100%;
-	}
+/* —— Console —— */
+.console {
+	@include plastic-textured;
 
-	&-grid {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		width: 100%;
-	}
-
-	&-row {
-		display: flex;
-		gap: 8px;
-	}
-}
-
-.tile {
-	align-items: center;
-	aspect-ratio: 1;
-	background-color: var(--color-accent-whitesmoke);
-	border: none;
-	border-radius: 12px;
-	box-shadow: 0 2px 4px var(--box-shadow);
-	color: var(--color-text-secondary-alpha);
-	cursor: pointer;
-	display: flex;
-	font-size: 24px;
-	justify-content: center;
+	border-radius: 26px;
+	margin: 0 auto;
+	max-width: var(--console-max-width);
 	overflow: hidden;
 	width: 100%;
 
-	&-empty {
-		background-color: transparent;
-		box-shadow: none;
-		cursor: default;
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 16px;
+		position: relative;
+		width: 100%;
+		z-index: 1;
 	}
 
-	&:not(.tile-empty):hover {
-		background-color: var(--color-accent-smoke);
+	&__controls {
+		align-items: center;
+		display: flex;
+		justify-content: space-between;
+		position: relative;
+		width: 100%;
+	}
+}
+
+@media (min-width: 574px) {
+	.console {
+		border-radius: 34px;
+
+		&__body {
+			gap: 24px;
+			padding: 24px;
+		}
+	}
+}
+
+/* —— Display —— */
+.display {
+	@include bazel-angular-rectangular;
+
+	border-radius: var(--bazel-radius);
+	padding: var(--bazel-padding);
+	width: 100%;
+
+	&__glass {
+		align-items: center;
+		background-color: var(--display-glass);
+		border-radius: var(--socket-radius);
+		display: flex;
+		justify-content: space-between;
+		padding: 8px;
+		position: relative;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__field {
+		align-items: flex-start;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	&__label {
+		color: var(--display-label);
+		font-family: Inter, sans-serif;
+		font-size: 11px;
+		font-weight: 550;
+		line-height: normal;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+}
+
+/* —— ReadOut —— */
+.readout {
+	display: grid;
+	font-family: 'DSEG7 Classic', 'DSEG7Classic', monospace;
+	font-size: 32px;
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	line-height: normal;
+	text-transform: uppercase;
+	transform: translateX(-0.08em);
+	white-space: nowrap;
+
+	&__inactive,
+	&__active {
+		grid-area: 1 / 1;
+	}
+
+	&__inactive {
+		color: var(--inactive-led);
+	}
+
+	&__active {
+		color: var(--active-led);
+	}
+}
+
+@media (min-width: 574px) {
+	.display {
+		&__glass {
+			padding: 16px;
+		}
+
+		&__field {
+			gap: 16px;
+		}
+
+		&__label {
+			font-size: 12px;
+		}
+	}
+
+	.readout {
+		font-size: 48px;
+	}
+}
+
+/* —— Board —— */
+.board {
+	aspect-ratio: 1;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+
+	&__bazel {
+		@include bazel-angular-square;
+
+		border-radius: var(--bazel-radius);
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		padding: var(--bazel-padding);
+		width: 100%;
+	}
+
+	&__base {
+		@include plastic-textured(
+			var(--plastic-board-base),
+			var(--plastic-texture-opacity-subtle),
+			var(--plastic-texture-tile-bazel)
+		);
+
+		border-radius: var(--socket-radius);
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		padding: var(--socket-padding);
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__grid {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: var(--tile-gap);
+		min-height: 0;
+		position: relative;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__row {
+		display: flex;
+		flex: 1;
+		gap: var(--tile-gap);
+		min-height: 0;
+	}
+}
+
+/* —— Tile —— */
+.tile {
+	align-items: stretch;
+	aspect-ratio: 1;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+
+	// Draw the focus ring above material layers without clipping.
+	&:focus-visible:not(:disabled) {
+		outline: none;
+	}
+
+	&:focus-visible:not(:disabled)::after {
+		border: 2px solid var(--printed-legends);
+		border-radius: var(--tile-base-radius);
+		content: '';
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+		z-index: 2;
+	}
+
+	&__base {
+		@include textured-raised-square;
+
+		border-radius: var(--tile-base-radius);
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		overflow: hidden;
+		padding: 2px 2px 4px;
+		width: 100%;
+	}
+
+	&__surface {
+		@include plastic-textured;
+
+		align-items: flex-start;
+		border-radius: var(--tile-surface-radius);
+		display: flex;
+		flex: 1;
+		justify-content: flex-start;
+		min-height: 0;
+		overflow: hidden;
+		padding: var(--tile-surface-padding);
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__label {
+		@include printed-legend(16px, 500);
+
+		position: relative;
+		z-index: 1;
+	}
+
+	@media (hover: hover) {
+		/* Subtle shadow above Base angular — Figma Keyboard shadow subtle */
+		&:not(.tile--empty):hover .tile__base {
+			--textured-raised-hover-overlay: linear-gradient(
+				90deg,
+				var(--keyboard-shadow-subtle),
+				var(--keyboard-shadow-subtle)
+			);
+		}
+
+		&:not(.tile--empty):hover .tile__base::after {
+			opacity: var(--plastic-texture-opacity-raised-square-hover);
+		}
+
+		&:not(.tile--empty):hover .tile__surface::before {
+			@include surface-hover-tint;
+		}
+
+		&:not(.tile--empty):hover .tile__surface::after {
+			opacity: var(--plastic-texture-opacity-surface-hover);
+		}
+
+		&:not(.tile--empty):hover .tile__label {
+			--printed-legend-fill: var(--printed-legends-hover);
+		}
+	}
+
+	&--empty {
+		cursor: default;
+
+		.tile__base {
+			background: transparent;
+			padding: 0;
+
+			&::before,
+			&::after {
+				display: none;
+			}
+		}
+
+		.tile__surface {
+			padding: 0;
+
+			&::before,
+			&::after {
+				display: none;
+			}
+		}
+	}
+}
+
+/* —— Push button —— */
+.push-button {
+	aspect-ratio: 2 / 1;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	flex-shrink: 0;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	width: 96px;
+
+	&:focus-visible {
+		outline: 2px solid var(--printed-legends);
+		outline-offset: 2px;
+	}
+
+	&__bazel {
+		@include bazel-angular-rectangular-controls;
+
+		border-radius: var(--bazel-radius);
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		overflow: hidden;
+		padding: var(--bazel-padding);
+		width: 100%;
+	}
+
+	&__socket {
+		@include plastic-textured(
+			var(--plastic-track),
+			var(--plastic-texture-opacity-subtle),
+			var(--plastic-texture-tile-bazel)
+		);
+
+		border-radius: var(--socket-radius);
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		padding: 1px;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__base {
+		@include textured-raised-rectangular;
+
+		border-radius: 5px;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		overflow: hidden;
+		padding: 4px 4px 6px;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__surface {
+		@include plastic-textured;
+
+		align-items: center;
+		border-radius: 1px;
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		min-height: 0;
+		overflow: hidden;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&__label {
+		@include printed-legend(12px, 550);
+
+		position: relative;
+		z-index: 1;
+	}
+
+	@media (hover: hover) {
+		/* Subtle shadow above raised Base angular only — Bazel stays Console housing */
+		&:hover &__base {
+			--textured-raised-hover-overlay: linear-gradient(
+				90deg,
+				var(--keyboard-shadow-subtle),
+				var(--keyboard-shadow-subtle)
+			);
+
+			border-radius: 5.5px;
+		}
+
+		&:hover &__base::after {
+			opacity: var(--plastic-texture-opacity-raised-rectangular-hover);
+		}
+
+		&:hover &__surface::before {
+			@include surface-hover-tint;
+		}
+
+		&:hover &__surface::after {
+			opacity: var(--plastic-texture-opacity-surface-hover);
+		}
+
+		&:hover &__label {
+			--printed-legend-fill: var(--printed-legends-hover);
+		}
+	}
+
+	&:active &__socket {
+		padding: 2px;
+	}
+
+	&:active &__base {
+		border-radius: 5.5px;
+		padding-bottom: 5px;
+	}
+
+	&:active &__surface::before {
+		@include surface-hover-tint;
+	}
+
+	&:active &__label {
+		--printed-legend-fill: var(--printed-legends-hover);
+	}
+}
+
+@media (min-width: 574px) {
+	.push-button {
+		width: 116px;
+
+		&__label {
+			font-size: 14px;
+		}
+	}
+}
+
+/* —— Power switch —— */
+.power-switch {
+	align-items: center;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	gap: 4px;
+	justify-content: center;
+	padding: 0;
+	position: relative;
+	width: 88px;
+
+	&:focus-visible {
+		outline: 2px solid var(--printed-legends);
+		outline-offset: 2px;
+	}
+
+	&__label {
+		@include printed-legend(12px, 550);
+
+		letter-spacing: -0.02em;
+	}
+
+	&__bezel {
+		@include bazel-angular-rectangular-controls;
+
+		border-radius: var(--bazel-radius);
+		display: flex;
+		height: 34px;
+		overflow: hidden;
+		padding: var(--bazel-padding);
+		width: 100%;
+	}
+
+	&__track {
+		@include plastic-textured(
+			var(--plastic-track),
+			var(--plastic-texture-opacity-subtle),
+			var(--plastic-texture-tile-bazel)
+		);
+
+		border-radius: var(--socket-radius);
+		display: flex;
+		overflow: hidden;
+		padding: 2px;
+		width: 100%;
+		z-index: 1;
+
+		&--on {
+			justify-content: flex-end;
+		}
+
+		&--off {
+			justify-content: flex-start;
+		}
+	}
+
+	&__thumb {
+		@include plastic-textured;
+
+		align-items: center;
+		border-radius: var(--tile-base-radius);
+		display: flex;
+		gap: 4px;
+		height: 22px;
+		justify-content: center;
+		overflow: hidden;
+		padding: 8px;
+		width: 38px;
+		z-index: 1;
+	}
+
+	&__ridge {
+		@include plastic-textured;
+
+		border-radius: 1px;
+		box-shadow:
+			1px 1px 2px 0 var(--keyboard-shadow-strong),
+			inset 1px 1px 2px 0 rgb(252 251 248 / 40%),
+			inset -1px -1px 2px 0 var(--keyboard-shadow-strong);
+		flex-shrink: 0;
+		height: 14px;
+		overflow: hidden;
+		pointer-events: none;
+		width: 4px;
+		z-index: 1;
+
+		&--desktop {
+			display: none;
+		}
+	}
+
+	&__states {
+		display: flex;
+		justify-content: space-between;
+		padding: 0 4px;
+		width: 100%;
+
+		span {
+			@include printed-legend(12px, 550);
+
+			letter-spacing: -0.02em;
+		}
+	}
+
+	@media (hover: hover) {
+		&:hover &__label,
+		&:hover &__states span {
+			--printed-legend-fill: var(--printed-legends-hover);
+		}
+
+		&:hover &__thumb::before,
+		&:hover &__ridge::before {
+			@include surface-hover-tint;
+		}
+
+		&:hover &__thumb::after,
+		&:hover &__ridge::after {
+			opacity: var(--plastic-texture-opacity-surface-hover);
+		}
+	}
+}
+
+@media (min-width: 574px) {
+	.power-switch {
+		gap: 6px;
+		width: 104px;
+
+		&__bezel {
+			height: 40px;
+		}
+
+		&__thumb {
+			height: 28px;
+			width: 44px;
+		}
+
+		&__ridge {
+			height: 16px;
+
+			&--desktop {
+				display: block;
+			}
+		}
 	}
 }

@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import Board from '../components/Board'
-import Button from '../components/Button'
+import Console from '../components/Console'
+import Display, { type DisplayVariant } from '../components/Display'
+import PowerSwitch from '../components/PowerSwitch'
+import PushButton from '../components/PushButton'
+import WinDialog from '../components/WinDialog'
 import { rows, columns } from '../config'
 import {
 	type MoveResult,
 	EMPTY,
 	columnFromIndex,
 	createShuffledTilesArray,
-	formatReadableTime,
 	formatTimeHHMMSS,
 	isPuzzleSolved,
 	moveInColumnTowardsEmpty,
@@ -20,6 +23,10 @@ import {
 
 type GameStatus = 'playing' | 'won'
 
+function formatMoves(moves: number): string {
+	return String(Math.min(moves, 999)).padStart(3, '0')
+}
+
 function Puzzle() {
 	const [tilesArray, setTilesArray] = useState<number[]>(() => {
 		return createShuffledTilesArray(rows, columns)
@@ -29,9 +36,17 @@ function Puzzle() {
 	const [moves, setMoves] = useState<number>(0)
 	const [startTimestampMs, setStartTimestampMs] = useState<number | null>(null)
 	const [elapsedSeconds, setElapsedSeconds] = useState<number>(0)
+	// TODO: Connect power state to gameplay.
+	const [powerOn, setPowerOn] = useState(true)
 
 	const tilesMatrix = toMatrix(tilesArray, columns)
 	const emptyTileIndex = tilesArray.indexOf(EMPTY)
+
+	const displayVariant: DisplayVariant = !powerOn
+		? 'off'
+		: startTimestampMs === null && gameStatus === 'playing'
+			? 'idle'
+			: 'running'
 
 	const handleResetClick = () => {
 		const nextTilesArray = createShuffledTilesArray(rows, columns)
@@ -104,43 +119,37 @@ function Puzzle() {
 
 	return (
 		<div className="puzzle">
-			<header>
-				<h1>Puzzle</h1>
-			</header>
-			<main>
-				<Board tiles={tilesMatrix} onTileClick={handleTileClick} />
-			</main>
-			<footer>
-				{gameStatus === 'won' ? (
-					<div className="win-container">
-						<p className="win-message" role="status">
-							Grattis! Du klarade pusslet på <output>{moves}</output> drag och{' '}
-							<output>{formatReadableTime(elapsedSeconds)}</output>.
-						</p>
-						<Button
-							ariaLabel="spela igen knapp"
-							className="play-again"
-							label="spela igen"
-							onClick={handleResetClick}
-						/>
-					</div>
-				) : (
-					<div className="hud-container">
-						<p>
-							drag: <output>{moves}</output>
-						</p>
-						<Button
-							ariaLabel="slumpa knapp"
-							className="shuffle"
-							label="slumpa"
-							onClick={handleResetClick}
-						/>
-						<p>
-							<output>{formatTimeHHMMSS(elapsedSeconds)}</output>
-						</p>
-					</div>
-				)}
-			</footer>
+			<Console>
+				<Display
+					variant={displayVariant}
+					time={formatTimeHHMMSS(elapsedSeconds)}
+					moves={formatMoves(moves)}
+				/>
+				<Board
+					tiles={tilesMatrix}
+					solved={gameStatus === 'won'}
+					onTileClick={handleTileClick}
+				/>
+				<div className="console__controls">
+					<PowerSwitch
+						on={powerOn}
+						onToggle={() => setPowerOn((prev) => !prev)}
+					/>
+					<PushButton
+						ariaLabel="shuffle button"
+						label="SHUFFLE"
+						onClick={handleResetClick}
+					/>
+				</div>
+			</Console>
+			{/* Visual WinDialog deferred until Figma design is ready. */}
+			<WinDialog
+				open={false}
+				moves={moves}
+				elapsedSeconds={elapsedSeconds}
+				onPlayAgain={handleResetClick}
+				onDismiss={() => undefined}
+			/>
 		</div>
 	)
 }

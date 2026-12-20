@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import {
+	useEffect,
+	useRef,
+	useState,
+	type KeyboardEvent,
+	type PointerEvent,
+} from 'react'
 
 const PRESSED_DURATION_MS = 380
 

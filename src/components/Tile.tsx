@@ -10,6 +10,7 @@ function Tile({ value, onClick }: TileProps) {
 		<button
 			type="button"
 			className={`tile${isEmpty ? ' tile--empty' : ''}`}
+			data-value={value}
 			onClick={onClick}
 			disabled={isEmpty}
 			aria-label={isEmpty ? 'empty tile' : `tile ${value}`}

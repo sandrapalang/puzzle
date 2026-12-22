@@ -429,16 +429,16 @@
 
 /* —— Push button —— */
 .push-button {
-	aspect-ratio: 2 / 1;
 	background: transparent;
 	border: none;
 	cursor: pointer;
 	display: flex;
 	flex-shrink: 0;
+	height: 48px;
 	overflow: hidden;
 	padding: 0;
 	position: relative;
-	width: 96px;
+	width: 112px;
 
 	&:focus-visible {
 		outline: 2px solid var(--printed-legends);
@@ -574,7 +574,8 @@
 
 @media (min-width: 574px) {
 	.push-button {
-		width: 116px;
+		height: 58px;
+		width: 132px;
 
 		&__label {
 			font-size: 14px;

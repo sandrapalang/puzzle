@@ -8,6 +8,7 @@ export interface BoardProps {
 	tiles: number[][]
 	solved?: boolean
 	onTileClick: (row: number, column: number) => void
+	onSlideSettled?: () => void
 }
 
 function tilesEqual(a: number[][], b: number[][]) {
@@ -75,7 +76,12 @@ function prefersReducedMotion() {
 	return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function Board({ tiles, solved = false, onTileClick }: BoardProps) {
+function Board({
+	tiles,
+	solved = false,
+	onTileClick,
+	onSlideSettled,
+}: BoardProps) {
 	const boardRef = useRef<HTMLDivElement>(null)
 	const previousTilesRef = useRef(tiles)
 	const firstRectsRef = useRef<Map<number, DOMRect> | null>(null)
@@ -123,9 +129,18 @@ function Board({ tiles, solved = false, onTileClick }: BoardProps) {
 
 		cancelAnimations()
 
-		if (!firstRects) return
-		if (prefersReducedMotion()) return
-		if (!isSingleSlide(previousTiles, tiles)) return
+		const notifySettled = () => {
+			onSlideSettled?.()
+		}
+
+		if (
+			!firstRects ||
+			prefersReducedMotion() ||
+			!isSingleSlide(previousTiles, tiles)
+		) {
+			notifySettled()
+			return
+		}
 
 		const lastRects = measureTileRects()
 
@@ -163,11 +178,27 @@ function Board({ tiles, solved = false, onTileClick }: BoardProps) {
 
 			animationsRef.current.push(animation)
 		})
-	}, [cancelAnimations, measureTileRects, tiles])
+
+		const animations = animationsRef.current
+		if (animations.length === 0) {
+			notifySettled()
+			return
+		}
+
+		const generation = slideGenerationRef.current
+		Promise.all(animations.map((animation) => animation.finished))
+			.then(() => {
+				if (generation !== slideGenerationRef.current) return
+				notifySettled()
+			})
+			.catch(() => undefined)
+	}, [cancelAnimations, measureTileRects, onSlideSettled, tiles])
 
 	useLayoutEffect(() => {
 		const handleResize = () => {
+			const shouldSettle = animationsRef.current.length > 0
 			cancelAnimations()
+			if (shouldSettle) onSlideSettled?.()
 		}
 
 		window.addEventListener('resize', handleResize)
@@ -176,7 +207,7 @@ function Board({ tiles, solved = false, onTileClick }: BoardProps) {
 			window.removeEventListener('resize', handleResize)
 			cancelAnimations()
 		}
-	}, [cancelAnimations])
+	}, [cancelAnimations, onSlideSettled])
 
 	return (
 		<div

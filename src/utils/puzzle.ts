@@ -240,6 +240,83 @@ export function formatTimeHHMMSS(totalSeconds: number): string {
 	return `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`
 }
 
+function formatCount(count: number, singular: string, plural: string): string {
+	return `${count} ${count === 1 ? singular : plural}`
+}
+
+function formatElapsedTimePhrase(
+	totalSeconds: number,
+	hour: [string, string],
+	minute: [string, string],
+	second: [string, string],
+	joiner: string,
+): string {
+	const hours = Math.floor(totalSeconds / 3600)
+	const minutes = Math.floor((totalSeconds % 3600) / 60)
+	const seconds = totalSeconds % 60
+	const parts: string[] = []
+
+	if (hours > 0) {
+		parts.push(formatCount(hours, hour[0], hour[1]))
+	}
+
+	if (minutes > 0) {
+		parts.push(formatCount(minutes, minute[0], minute[1]))
+	}
+
+	if (seconds > 0 || parts.length === 0) {
+		parts.push(formatCount(seconds, second[0], second[1]))
+	}
+
+	return parts.join(joiner)
+}
+
+export function formatWinAnnouncement(
+	moves: number,
+	elapsedSeconds: number,
+): string {
+	const movePhrase = formatCount(moves, 'move', 'moves')
+	const timePhrase = formatElapsedTimePhrase(
+		elapsedSeconds,
+		['hour', 'hours'],
+		['minute', 'minutes'],
+		['second', 'seconds'],
+		' and ',
+	)
+
+	return `You won! You solved the puzzle in ${movePhrase} and ${timePhrase}.`
+}
+
+// DSEG14 Classic maps "!" to the all-segments-off glyph, so the Display
+// draws a custom LED mark. "." is zero-width and visually misleading,
+// so the LED copy omits the trailing period.
+export function formatWinLedMessage(
+	moves: number,
+	elapsedSeconds: number,
+): string {
+	const movePhrase = formatCount(moves, 'MOVE', 'MOVES')
+	const timePhrase = formatElapsedTimePhrase(
+		elapsedSeconds,
+		['HOUR', 'HOURS'],
+		['MINUTE', 'MINUTES'],
+		['SECOND', 'SECONDS'],
+		' AND ',
+	)
+
+	return `YOU WON! YOU SOLVED THE PUZZLE IN ${movePhrase} AND ${timePhrase}`
+}
+
+export function formatWinReducedMotionSummary(
+	moves: number,
+	elapsedSeconds: number,
+): { title: string; detail: string } {
+	return {
+		title: 'YOU WON',
+		// Middle dot is not a DSEG14 glyph; hyphen is the supported separator.
+		detail: `${formatCount(moves, 'MOVE', 'MOVES')} - ${formatTimeHHMMSS(elapsedSeconds)}`,
+	}
+}
+
 export function formatReadableTime(totalSeconds: number): string {
 	const seconds = totalSeconds % 60
 	const minutes = Math.floor((totalSeconds / 60) % 60)

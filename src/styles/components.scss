@@ -60,11 +60,130 @@
 		z-index: 1;
 	}
 
+	&__metrics {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+	}
+
 	&__field {
 		align-items: flex-start;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+
+	&__win-track,
+	&__win-title,
+	&__win-detail {
+		color: var(--active-led);
+		font-family: 'DSEG14 Classic', monospace;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	&__win-track {
+		font-size: 24px;
+		word-spacing: 0.3em;
+		left: 0;
+		padding-inline-end: 64px;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		will-change: transform;
+
+		&--pending {
+			visibility: hidden;
+		}
+	}
+
+	&__win-mark {
+		display: inline-block;
+		height: 1em;
+		margin-inline: 0.06em;
+		position: relative;
+		vertical-align: baseline;
+		width: 0.36em;
+
+		&::before,
+		&::after {
+			background: currentcolor;
+			content: '';
+			left: 50%;
+			position: absolute;
+			transform: translateX(-50%);
+		}
+
+		&::before {
+			clip-path: polygon(50% 0, 100% 7%, 100% 93%, 50% 100%, 0 93%, 0 7%);
+			height: 0.76em;
+			top: 0;
+			width: 0.1em;
+		}
+
+		&::after {
+			bottom: 0;
+			clip-path: polygon(
+				20% 0,
+				80% 0,
+				100% 20%,
+				100% 80%,
+				80% 100%,
+				20% 100%,
+				0 80%,
+				0 20%
+			);
+			height: 0.12em;
+			width: 0.12em;
+		}
+	}
+
+	&__win {
+		align-items: center;
+		display: flex;
+		inset: 0;
+		justify-content: center;
+		overflow: hidden;
+		position: absolute;
+	}
+
+	&__win--static {
+		flex-direction: column;
+		gap: 8px;
+		padding: 8px;
+		text-align: center;
+	}
+
+	&__win-title,
+	&__win-detail {
+		font-size: 18px;
+		max-width: 100%;
+	}
+
+	&__win-pause {
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		inset: 0;
+		padding: 0;
+		position: absolute;
+		z-index: 1;
+
+		&:focus-visible {
+			outline: 2px solid var(--printed-legends);
+			outline-offset: -4px;
+		}
+	}
+
+	&--won &__glass {
+		overflow: hidden;
+	}
+
+	&--won &__metrics {
+		visibility: hidden;
 	}
 
 	&__label {
@@ -117,6 +236,20 @@
 
 		&__label {
 			font-size: 12px;
+		}
+
+		&__win-track {
+			font-size: 36px;
+		}
+
+		&__win--static {
+			gap: 12px;
+			padding: 16px;
+		}
+
+		&__win-title,
+		&__win-detail {
+			font-size: 28px;
 		}
 	}
 

@@ -1,21 +1,52 @@
 :root {
-	--color-accent-smoke: #ebebeb;
-	--color-accent-whitesmoke: whitesmoke;
-	--color-bg-primary: #fdfcf8;
-	--color-bg-secondary: #f1f0ed;
-	--color-bg-tertiary: #e5e4df;
-	--color-bg-quaternary: #cccbc6;
-	--color-bg-primary-alpha: rgb(121 120 115 / 29%);
-	--color-bg-secondary-alpha: rgb(121 120 125 / 16%);
-	--color-bg-tertiary-alpha: rgb(121 120 125 / 12%);
-	--color-bg-quaternary-alpha: rgb(121 120 125 / 8%);
-	--color-text-primary: #191919;
-	--color-text-secondary: #66645f;
-	--color-text-tertiary: #898782;
-	--color-text-quaternary: #a6a4a2;
-	--color-text-primary-alpha: rgb(29 29 29 / 69%);
-	--color-text-secondary-alpha: rgb(29 29 29 / 59%);
-	--color-text-tertiary-alpha: rgb(29 29 29 / 49%);
-	--color-text-quaternary-alpha: rgb(29 29 29 / 29%);
-	--box-shadow: rgb(0 0 0 / 15%);
+	/* Layout — Console caps at Desktop; Board/Tile remain fluid within content width */
+	--console-max-width: 574px;
+
+	/* Keyboard / plastic colors */
+	--keyboard-frame: #f2eddb;
+	--keyboard-shadow-strong: #78705e;
+	--keyboard-shadow-soft: rgb(120 112 94 / 60%);
+	--keyboard-shadow-subtle: rgb(120 112 94 / 25%);
+	--keyboard-highlight-strong: #fcfbf8;
+	--keyboard-highlight-subtle: rgb(252 251 248 / 20%);
+
+	/* Legends */
+	--printed-legends: #494843;
+	--printed-legends-hover: #373632;
+
+	/* Display */
+	--display-glass: #291b19;
+	--active-led: #ff4939;
+	--inactive-led: rgb(255 73 57 / 8%);
+	--display-label: #f2eddb;
+
+	/* Plastic aliases */
+	--plastic-board-base: var(--printed-legends);
+	--plastic-track: var(--printed-legends);
+
+	// Texture tile sizes derived from Figma's 2048px texture asset.
+	--plastic-texture-url: url('../assets/textures/plastic-textured.png');
+	--plastic-legends-texture-url: url('../assets/textures/plastic-textured-printed-legends.png');
+	--plastic-texture-tile-bazel: 256px;
+	--plastic-texture-tile-raised: 245.76px;
+	--plastic-texture-opacity-strong: 0.75;
+	--plastic-texture-opacity-medium: 0.55;
+	--plastic-texture-opacity-soft: 0.5;
+	--plastic-texture-opacity-subtle: 0.35;
+	--plastic-texture-opacity-raised-square-hover: 0.55;
+	--plastic-texture-opacity-raised-rectangular-hover: 0.55;
+	--plastic-texture-opacity-surface-hover: 0.8;
+
+	/* Fixed material geometry (identical Mobile/Desktop) */
+	--bazel-padding: 4px;
+	--bazel-radius: 10px;
+	--socket-padding: 2px;
+	--socket-radius: 6px;
+	--tile-gap: 2px;
+	--tile-base-radius: 4px;
+	--tile-surface-radius: 2px;
+	--tile-surface-padding: 12px;
+
+	/* Page */
+	--color-bg-page: #fefcf9;
 }

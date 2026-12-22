@@ -9,12 +9,17 @@ function Tile({ value, onClick }: TileProps) {
 	return (
 		<button
 			type="button"
-			className={`tile${isEmpty ? ' tile-empty' : ''}`}
+			className={`tile${isEmpty ? ' tile--empty' : ''}`}
+			data-value={value}
 			onClick={onClick}
 			disabled={isEmpty}
 			aria-label={isEmpty ? 'empty tile' : `tile ${value}`}
 		>
-			{isEmpty ? '' : value}
+			<span className="tile__base">
+				<span className="tile__surface">
+					{!isEmpty && <span className="tile__label">{value}</span>}
+				</span>
+			</span>
 		</button>
 	)
 }

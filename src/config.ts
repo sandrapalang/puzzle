@@ -1,2 +1,2 @@
-export const rows = 3
-export const columns = 3
+export const rows = 4
+export const columns = 4

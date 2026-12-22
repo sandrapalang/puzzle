@@ -1,0 +1,222 @@
+// Shared plastic materials
+
+@mixin plastic-texture-layer(
+	$opacity,
+	$tile-size: var(--plastic-texture-tile-raised)
+) {
+	background-image: var(--plastic-texture-url);
+	background-position: top left;
+	background-repeat: repeat;
+	background-size: $tile-size $tile-size;
+	opacity: $opacity;
+}
+
+@mixin plastic-stack-pseudos {
+	&::before,
+	&::after {
+		border-radius: inherit;
+		content: '';
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+		z-index: 0;
+	}
+}
+
+// Plastic/Textured
+@mixin plastic-textured(
+	$base-color: var(--keyboard-frame),
+	$texture-opacity: var(--plastic-texture-opacity-strong),
+	$tile-size: var(--plastic-texture-tile-raised)
+) {
+	position: relative;
+
+	@include plastic-stack-pseudos;
+
+	&::before {
+		background-color: $base-color;
+	}
+
+	&::after {
+		@include plastic-texture-layer($texture-opacity, $tile-size);
+	}
+}
+
+// Plastic/Bazel Angular/Rectangular
+// Stretch the square gradient to preserve Figma's corner alignment.
+@mixin bazel-angular-rectangular(
+	$gradient: url('../assets/gradients/bazel-angular-rectangular.png')
+) {
+	position: relative;
+
+	@include plastic-stack-pseudos;
+
+	&::before {
+		background-color: var(--keyboard-frame);
+		background-image: $gradient;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+
+	&::after {
+		@include plastic-texture-layer(
+			var(--plastic-texture-opacity-soft),
+			var(--plastic-texture-tile-bazel)
+		);
+	}
+}
+
+// Plastic/Bazel Angular/Square
+@mixin bazel-angular-square {
+	position: relative;
+
+	@include plastic-stack-pseudos;
+
+	&::before {
+		background-color: var(--keyboard-frame);
+		background-image: conic-gradient(
+			from 0deg at 50% 50%,
+			var(--keyboard-shadow-strong) 0%,
+			var(--keyboard-shadow-strong) 12.361%,
+			var(--keyboard-shadow-subtle) 12.639%,
+			var(--keyboard-shadow-subtle) 37.361%,
+			var(--keyboard-highlight-subtle) 37.639%,
+			var(--keyboard-highlight-subtle) 62.361%,
+			var(--keyboard-shadow-soft) 62.639%,
+			var(--keyboard-shadow-soft) 87.361%,
+			var(--keyboard-shadow-strong) 87.639%,
+			var(--keyboard-shadow-strong) 100%
+		);
+	}
+
+	&::after {
+		@include plastic-texture-layer(
+			var(--plastic-texture-opacity-soft),
+			var(--plastic-texture-tile-bazel)
+		);
+	}
+}
+
+// Plastic/Bazel Angular/Rectangular Controls
+@mixin bazel-angular-rectangular-controls {
+	@include bazel-angular-rectangular(
+		url('../assets/gradients/bazel-angular-rectangular-controls.png')
+	);
+}
+
+// Plastic/Textured raised/Square
+@mixin textured-raised-square {
+	position: relative;
+
+	@include plastic-stack-pseudos;
+
+	&::before {
+		background-color: var(--keyboard-frame);
+		background-image:
+			var(
+				--textured-raised-hover-overlay,
+				linear-gradient(0deg, transparent, transparent)
+			),
+			conic-gradient(
+				from 0deg at 50% 50%,
+				var(--keyboard-highlight-strong) 0%,
+				var(--keyboard-highlight-strong) 12%,
+				rgb(120 112 94 / 50%) 15%,
+				rgb(120 112 94 / 50%) 35%,
+				var(--keyboard-shadow-strong) 38%,
+				var(--keyboard-shadow-strong) 59%,
+				rgb(120 112 94 / 10%) 65%,
+				rgb(120 112 94 / 10%) 85%,
+				var(--keyboard-highlight-strong) 88%,
+				var(--keyboard-highlight-strong) 100%
+			);
+	}
+
+	&::after {
+		@include plastic-texture-layer(
+			var(--plastic-texture-opacity-medium),
+			var(--plastic-texture-tile-raised)
+		);
+	}
+}
+
+// Plastic/Textured raised/Rectangular
+// Stretch the square gradient to preserve Figma's corner alignment.
+@mixin textured-raised-rectangular {
+	position: relative;
+
+	@include plastic-stack-pseudos;
+
+	&::before {
+		background-color: var(--keyboard-frame);
+		background-image:
+			var(
+				--textured-raised-hover-overlay,
+				linear-gradient(0deg, transparent, transparent)
+			),
+			url('../assets/gradients/textured-raised-rectangular.png');
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size:
+			100% 100%,
+			100% 100%;
+	}
+
+	&::after {
+		@include plastic-texture-layer(
+			var(--plastic-texture-opacity-soft),
+			var(--plastic-texture-tile-raised)
+		);
+	}
+}
+
+// Plastic/Textured printed legends
+@mixin printed-legend($size: 12px, $weight: 550) {
+	--printed-legend-fill: var(--printed-legends);
+
+	color: var(--printed-legend-fill);
+	font-family: Inter, sans-serif;
+	font-size: $size;
+	font-weight: $weight;
+	letter-spacing: -0.02em;
+	line-height: normal;
+	text-transform: uppercase;
+
+	@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+		/* background-color keeps glyphs visible if the texture image fails to load */
+		background-color: var(--printed-legend-fill);
+
+		// WebKit cross-fade weights the second image: solid first, texture second.
+		// Sass interpolation preserves the prefixed function.
+		background-image: #{'-webkit-cross-fade(linear-gradient(var(--printed-legend-fill), var(--printed-legend-fill)), var(--plastic-legends-texture-url), 0.4)'};
+		background-position: top left;
+		background-repeat: repeat;
+		background-size: var(--plastic-texture-tile-raised)
+			var(--plastic-texture-tile-raised);
+		/* stylelint-disable-next-line property-no-vendor-prefix */
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+	}
+
+	@media (forced-colors: active) {
+		background-color: transparent;
+		background-image: none;
+		-webkit-text-fill-color: CanvasText;
+		color: CanvasText;
+	}
+}
+
+// Plastic/Textured hover
+@mixin surface-hover-tint {
+	background-color: transparent;
+	background-image:
+		linear-gradient(
+			90deg,
+			var(--keyboard-shadow-soft),
+			var(--keyboard-shadow-soft)
+		),
+		linear-gradient(90deg, var(--keyboard-frame), var(--keyboard-frame));
+}

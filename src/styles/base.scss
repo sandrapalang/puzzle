@@ -5,41 +5,38 @@
 }
 
 * {
-	margin: 0px;
+	margin: 0;
 }
 
 body {
-	background-color: var(--color-bg-tertiary);
-	color: var(--color-text-primary-alpha);
-	font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+	background-color: var(--color-bg-page);
+	color: var(--printed-legends);
+	font-family:
+		Inter,
+		-apple-system,
+		BlinkMacSystemFont,
+		sans-serif;
 	margin: 0;
 	min-height: 100vh;
 }
 
-h1 {
-	color: var(--color-text-quaternary-alpha);
-	font-size: 1.875rem;
-	font-weight: 500;
-	letter-spacing: 0.025rem;
-}
-
-p {
-	font-size: 1rem;
-	padding: 0px;
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
 }
 
 button {
-	background-color: var(--color-accent-whitesmoke);
-	border: none;
-	border-radius: 8px;
-	font-size: 1rem;
-	color: var(--color-text-secondary);
-	cursor: pointer;
-	padding: 6px 12px;
-	width: auto;
+	font: inherit;
+}
 
-	&:not(.tile):hover {
-		box-shadow: 2px 2px 4px var(--box-shadow);
-		color: var(--color-text-primary);
-	}
+.visually-hidden {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
 }

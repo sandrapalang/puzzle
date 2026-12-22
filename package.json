@@ -6,6 +6,8 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc -b && vite build",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
 		"lint": "eslint .",
 		"lint:html": "html-validate index.html",
 		"lint:styles": "stylelint 'src/**/*.{css,scss}'",
@@ -13,6 +15,9 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
+		"@fontsource/dseg14-classic": "^5.3.1",
+		"@fontsource/dseg7-classic": "^5.3.1",
+		"@fontsource/inter": "^5.3.2",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0"
 	},
